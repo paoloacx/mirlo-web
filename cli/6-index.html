@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>try{const t=localStorage.getItem('mirlo-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>mirlo apps · Open data CLIs</title><meta content="Ten Python command-line tools to query Spanish public data from the terminal." name="description"/><link href="/favicon.svg" rel="icon"/><link href="/cli/" rel="canonical"/><link href="/cli/" hreflang="en" rel="alternate"/><link href="/cli/es/" hreflang="es" rel="alternate"/><style>
+:root{--ink:#17191b;--muted:#61686e;--line:#e2e6e8;--orange:#ff9e00;--page:#fff;--soft:#f7f9fa;font-family:system-ui,-apple-system,BlinkMacSystemFont,Inter,sans-serif;color:var(--ink);background:var(--page);font-synthesis:none;scroll-behavior:smooth}
+[data-theme="dark"]{--ink:#eceef0;--muted:#a7afb6;--line:#343a40;--page:#14171a;--soft:#1e2327;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #b66a00;outline-offset:5px}::selection{background:#ffe1b2}
+.wrap{width:min(1160px,calc(100% - 80px));margin:auto}
+.brand{font-size:24px;font-weight:700;letter-spacing:-.6px;white-space:nowrap;line-height:1.2}.brand span{color:var(--orange)}
+.top{border-bottom:1px solid var(--line);background:var(--page)}.top .wrap{min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.nav{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:550}.nav a{min-height:44px;display:inline-flex;align-items:center}.nav a:hover,.footlinks a:hover{color:#a65e00}
+.lang{gap:8px;border:1px solid var(--line);padding:0 13px;border-radius:6px}.lang svg{width:16px;height:16px}
+.mono{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.overline{display:flex;align-items:center;gap:12px;color:var(--muted);margin:0 0 25px}.overline:before{content:'';height:7px;width:7px;border-radius:50%;background:var(--orange)}
+main .wrap{padding-top:60px;padding-bottom:80px}
+h1{font-size:clamp(44px,5.5vw,72px);font-weight:650;line-height:1.02;letter-spacing:-.06em;margin:0 0 26px}
+.lead{font-size:19px;line-height:1.65;max-width:560px;color:var(--muted);margin:0 0 60px}
+.clis{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.cli{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--page);transition:border-color .15s}
+.cli:hover{border-color:var(--orange)}
+.cli h2{font:600 17px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;letter-spacing:-.01em}
+.cli p{font-size:14.5px;line-height:1.6;color:var(--muted);margin:0;flex:1}
+.cli code{display:block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.cli .gh{font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.cli .gh:hover{color:#a65e00}
+.req{margin-top:60px;border-top:1px solid var(--line);padding-top:34px;max-width:640px}
+.req h2{font-size:15px;margin:0 0 12px;font-weight:650}
+.req p,.req li{font-size:14.5px;line-height:1.7;color:var(--muted)}
+.req ul{margin:8px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--line)}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:44px}
+.footlinks{display:flex;align-items:center;gap:26px;font-size:13.5px;flex-wrap:wrap}
+.footlinks button{background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.copyright{color:var(--muted);font-size:13px;padding:22px 0 44px;margin:0}
+.theme-toggle{background:none;border:1px solid var(--line);border-radius:6px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle .sun{display:none}[data-theme="dark"] .theme-toggle .sun{display:block}[data-theme="dark"] .theme-toggle .moon{display:none}
+@media(max-width:640px){.wrap{width:calc(100% - 40px)}.nav .optional{display:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><a aria-label="Mirlo apps, home" class="brand" href="/">mirlo apps<span>.</span></a><nav aria-label="Main navigation" class="nav"><a href="https://www.mirloapps.es/apps/">Apps</a><a class="optional" href="/#contact">Contact</a><a aria-label="Ver en español" class="lang" href="/cli/es/" hreflang="es" lang="es"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>ES</a><button aria-label="Switch between light and dark mode" aria-pressed="false" class="theme-toggle" id="theme-toggle" type="button"><svg aria-hidden="true" class="moon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"></path></svg><svg aria-hidden="true" class="sun" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg></button></nav></div></header>
+<main><div class="wrap">
+<p class="overline mono">CLI / Terminal</p>
+<h1>Public data, in your terminal.</h1>
+<p class="lead">Ten Python command-line tools, no API keys, no sign-up, standard library only. Each one queries a Spanish public data source and returns text, JSON or CSV.</p>
+<div class="clis">
+<article class="cli">
+<h2>carburantes-cli</h2>
+<p>Fuel prices at Spanish petrol stations: today, any day of the archive back to 2007 and the daily trend of a product in a municipality. Data from the Ministry for the Ecological Transition. Text, JSON and CSV output.</p>
+<code>git clone https://github.com/paoloacx/carburantes-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/carburantes-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>incendios-cli</h2>
+<p>Burnt areas from forest fires in Spain according to EFFIS, by year, province and date, with text, JSON and CSV output.</p>
+<code>git clone https://github.com/paoloacx/incendios-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/incendios-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>catastro-cli</h2>
+<p>Cadastral data: provinces, municipalities and streets, from an address to its cadastral reference, the property record and its coordinates. JSON and CSV output.</p>
+<code>git clone https://github.com/paoloacx/catastro-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/catastro-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>borme-cli</h2>
+<p>The BORME official gazette from the terminal: what was published each day, filters by province and section, and company search in the registered acts. JSON and CSV output.</p>
+<code>git clone https://github.com/paoloacx/borme-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/borme-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>ine-cli</h2>
+<p>The INE (national statistics institute) API: find statistical operations, browse their tables, filter by variables and get the latest value of any series. JSON and CSV output.</p>
+<code>git clone https://github.com/paoloacx/ine-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/ine-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>subvenciones-cli</h2>
+<p>The National Subsidies Database: which calls are open right now, with their deadline and budget, and the full record of each one.</p>
+<code>git clone https://github.com/paoloacx/subvenciones-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/subvenciones-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>polen-cli</h2>
+<p>The official pollen archive of Madrid by collector, pollen type and dates. JSON and CSV output.</p>
+<code>git clone https://github.com/paoloacx/polen-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/polen-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>csn-cli</h2>
+<p>Stations, readings and environmental radiation series from the CSN (nuclear safety council). JSON and CSV output.</p>
+<code>git clone https://github.com/paoloacx/csn-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/csn-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>embalses-cli</h2>
+<p>The weekly hydrological bulletin from MITECO: the latest reading of a reservoir, the weekly change and a comparison with the same week in previous years.</p>
+<code>git clone https://github.com/paoloacx/embalses-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/embalses-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+<article class="cli">
+<h2>aesan-cli</h2>
+<p>Food safety alerts from AESAN from the terminal, with filters, JSON and a local history.</p>
+<code>git clone https://github.com/paoloacx/aesan-cli.git</code>
+<a class="gh" href="https://github.com/paoloacx/aesan-cli">Code on GitHub <span aria-hidden="true">→</span></a>
+</article>
+</div>
+<section class="req">
+<h2>Requirements and installation</h2>
+<p>All ten work the same way: clone the repository and run the script. No external dependencies.</p><ul><li>Python 3.9 or later (standard library only)</li><li>An internet connection</li></ul>
+</section>
+</div></main>
+<footer><div class="wrap"><div class="footer-top"><a class="brand" href="/">mirlo apps<span>.</span></a><nav aria-label="Footer" class="footlinks"><a href="https://www.mirloapps.es/privacidad.html">Privacy &amp; terms</a><button onclick="window.mirloCookiePrefs&amp;&amp;window.mirloCookiePrefs()" type="button">Cookies</button><a href="https://www.mirloapps.es/soporte.html">Support</a><a href="https://x.com/PaoloAC" rel="me noopener">X</a><a href="https://www.threads.com/@paoloac" rel="me noopener">Threads</a></nav></div><p class="copyright">© 2026 mirlo apps · Made in Spain 🇪🇸</p></div></footer>
+<script defer="" src="/cookies.js"></script><script>(()=>{const b=document.getElementById('theme-toggle');function sync(){const d=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-pressed',String(d))}b.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mirlo-theme',t)}catch(e){}sync()});sync()})()</script></body></html>
