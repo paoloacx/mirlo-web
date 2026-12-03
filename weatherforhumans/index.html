@@ -131,6 +131,7 @@
         /* Keep compact links comfortably tappable and keyboard focus visible. */
         .nav-links > a, .footer a { display: inline-flex; align-items: center; min-width: 24px; min-height: 24px; }
         .theme-switch:focus-within .theme-switch-track { outline: 2px solid currentColor; outline-offset: 3px; }
+    .gallery{padding:56px 0 24px}.carousel{position:relative}.car-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.car-track figure{flex:0 0 230px;margin:0;scroll-snap-align:start;overflow:hidden;border:5px solid var(--card);border-radius:28px;background:var(--card);box-shadow:0 20px 45px rgb(22 47 70 / .2)}.car-track img{display:block;width:100%;height:auto}.car-btn{position:absolute;top:45%;z-index:2;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgb(21 38 55 / .15)}.car-btn.prev{left:-10px}.car-btn.next{right:-10px}@media (max-width:640px){.car-btn{display:none}.car-track figure{flex-basis:68vw}}
     </style>
 
     <script>
@@ -225,7 +226,6 @@
         <section class="hero">
             <div class="wrap hero-grid">
                 <div>
-                    <div class="eyebrow">Available on the App Store</div>
                     <img src="/WFH1.png" width="96" height="96" alt="Weather for humans" style="display:block;width:96px;height:96px;border-radius:22px;margin-bottom:24px">
                     <h1>Weather for humans</h1>
                     <p class="lede">A readable weather view for what is happening now, what is coming next, and how today compares with the past.</p>
@@ -262,11 +262,11 @@
             </div>
         </section>
 
+        <section class="section gallery" id="screenshots"><div class="wrap"><div class="carousel" aria-label="Weather for humans screenshots"><button class="car-btn prev" type="button" aria-label="Previous" onclick="this.parentNode.querySelector('.car-track').scrollBy({left:-300,behavior:'smooth'})">‹</button><div class="car-track"><figure><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d1/90/60/d1906022-6a53-2560-75ff-7f5e5c00b7bd/ios_1.png/460x0w.jpg" width="460" height="996" loading="eager" alt="Weather for humans screenshot 1"></figure><figure><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/12/9c/14/129c14c8-7c61-44c3-22f5-b58ec9de1b3d/ios_2.png/460x0w.jpg" width="460" height="996" loading="lazy" alt="Weather for humans screenshot 2"></figure><figure><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/80/72/4f/80724fca-3e26-8943-70f3-eda5ed7e671a/ios_3.png/460x0w.jpg" width="460" height="996" loading="lazy" alt="Weather for humans screenshot 3"></figure><figure><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/57/bb/36/57bb3612-3eec-9276-dfb1-286c6f7adf6b/ios_4.png/460x0w.jpg" width="460" height="996" loading="lazy" alt="Weather for humans screenshot 4"></figure><figure><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e9/9c/f4/e99cf4b7-3cc9-4321-ea92-69dcc93a99a4/ios_5.png/460x0w.jpg" width="460" height="996" loading="lazy" alt="Weather for humans screenshot 5"></figure></div><button class="car-btn next" type="button" aria-label="Next" onclick="this.parentNode.querySelector('.car-track').scrollBy({left:300,behavior:'smooth'})">›</button></div></div></section>
         <section class="section alt" id="features">
             <div class="wrap">
                 <div class="section-heading">
-                    <h2>What the code currently provides</h2>
-                    <p>These are features represented in the project, not promises about features outside it.</p>
+                    <h2>Features</h2>
                 </div>
                 <div class="grid">
                     <article class="card"><div class="icon">☀</div><h3>Current conditions</h3><p>Temperature, feels-like temperature, humidity, UV index, wind, gusts, cloud cover, precipitation and condition descriptions.</p></article>
@@ -286,7 +286,7 @@
             <div class="wrap split">
                 <div class="section-heading">
                     <h2>How it works</h2>
-                    <p>The implementation stores a selected place locally, fetches weather for its coordinates, derives context on the device, and shares a snapshot with widgets.</p>
+                    <p>The app saves your place, gets the weather for its coordinates, works out the context on your device and shares a snapshot with the widgets.</p>
                 </div>
                 <ol class="plain-list">
                     <li>Search a place with MapKit suggestions, or allow a one-time current-location request.</li>
@@ -301,14 +301,13 @@
             <div class="wrap">
                 <div class="section-heading">
                     <h2>Frequently asked questions</h2>
-                    <p>Direct answers based on the current project and the App Store listing.</p>
                 </div>
                 <div class="faq">
                     <details open><summary>What does Weather for humans show?</summary><p class="faq-answer">It shows current conditions, feels-like temperature, high and low temperatures, humidity, wind, cloud cover, precipitation, daylight, moon information, hourly forecasts, multi-day forecasts and historical context.</p></details>
                     <details><summary>What weather services does it use?</summary><p class="faq-answer">The app requests current, hourly, daily, alert and historical weather data from Apple WeatherKit. The code also contains an Open-Meteo Archive API fallback for historical daily data and climate calculations.</p></details>
                     <details><summary>Does the app use my location?</summary><p class="faq-answer">You can search for a place and save its coordinates. The app also has an optional current-location flow that requests When In Use location permission, reverse-geocodes the result and uses the coordinates to request weather.</p></details>
                     <details><summary>Does it send weather notifications?</summary><p class="faq-answer">The code supports local notifications for daily summaries, tomorrow outlooks, rain, snow, frost, tropical nights, wind, temperature changes and severe weather settings.</p></details>
-                    <details><summary>Which languages are available?</summary><p class="faq-answer">The project contains English and Spanish localizations. The App Store lookup also reports EN and ES language codes.</p></details>
+                    <details><summary>Which languages are available?</summary><p class="faq-answer">English, Spanish, German and Japanese.</p></details>
                     <details><summary>Is there a premium mode?</summary><p class="faq-answer">Yes. Premium features include extra saved locations, automatic GPS in the settings flow, more forecasts, climate views, widgets and dashboard customization.</p></details>
                     <details><summary>What does premium cost?</summary><p class="faq-answer">Premium costs €0.99 per week, €19.99 per year, or €39.99 one-time lifetime.</p></details>
                 </div>
